@@ -37,7 +37,7 @@ uint8_t DinputController_probe(Controller *c, int device_id, int port, int vendo
 #if defined(DEBUG)
     ksceDebugPrintf("got EP: %02x\n", endpoint->bEndpointAddress);
 #endif
-    if ((endpoint->bEndpointAddress & SCE_USBD_ENDPOINT_DIRECTION_BITS) == SCE_USBD_ENDPOINT_DIRECTION_IN)
+    if ((endpoint->bEndpointAddress & SCE_USBD_ENDPOINT_DIRECTION_BITS) == SCE_USBD_ENDPOINT_DIRECTION_IN && c->pipe_in <= 0)
     {
 #if defined(DEBUG)
       ksceDebugPrintf("opening in pipe\n");
@@ -54,7 +54,7 @@ uint8_t DinputController_probe(Controller *c, int device_id, int port, int vendo
         return 0;
       }
     }
-    else if ((endpoint->bEndpointAddress & SCE_USBD_ENDPOINT_DIRECTION_BITS) == SCE_USBD_ENDPOINT_DIRECTION_OUT)
+    else if ((endpoint->bEndpointAddress & SCE_USBD_ENDPOINT_DIRECTION_BITS) == SCE_USBD_ENDPOINT_DIRECTION_OUT && c->pipe_out <= 0)
     {
 #if defined(DEBUG)
       ksceDebugPrintf("opening out pipe\n");
@@ -119,12 +119,13 @@ void DinputController_setRumble(Controller *c, uint8_t small, uint8_t large)
 
 uint8_t DinputController_processReport(Controller *c, size_t length)
 {
-  // For Dual PSX Adaptor consider only first controller port
-  if (c->vendor == 0x0810 && c->product == 0x0001 && c->buffer[0] != 1)
+  // For Dual PSX Adaptor and PCL PSX-CV02 consider only first controller port
+  if (((c->vendor == 0x0810 && c->product == 0x0001) ||
+       (c->vendor == 0x0e8f && c->product == 0x1006)) && *(c->buffer) != 1)
   {
     return 1;
   }
-
+  
   // reset everything
   c->controlData.buttons = 0;
   c->controlData.leftX   = 128;

@@ -16,6 +16,7 @@
 #include "controllers/dinput/mayflash.h"
 #include "controllers/dinput/neogeox.h"
 #include "controllers/dinput/8bitdoadapter.h"
+#include "controllers/dinput/pcl_psx_cv02.h"
 
 gamepad_t _devices[] = {{PAD_XBOX360, 0x0079, 0x18d4, NULL, NULL},  // GPD Win 2 X-Box Controller
                         {PAD_XBOX360, 0x03eb, 0xff01, NULL, NULL},  // Wooting One (Legacy)
@@ -273,9 +274,10 @@ gamepad_t _devices[] = {{PAD_XBOX360, 0x0079, 0x18d4, NULL, NULL},  // GPD Win 2
                         {PAD_DINPUT, 0x0810, 0x0001, p2top3converter_processReport,     NULL},               // Dual PSX Adaptor
                         {PAD_DINPUT, 0x0810, 0x0003, p2top3converter_processReport,     NULL},               // PS2 to PS3 USB
                         {PAD_DINPUT, 0x0925, 0x1700, mayflash_processReport,            NULL},               // Mayflash SS
-                        {PAD_DINPUT, 0x0b43, 0x0001, smartjoypad_processReport,         NULL},               // Smart Joypad 3 adapter
+                        {PAD_DINPUT, 0x0b43, 0x0001, smartjoypad_processReport,         smartjoypad_setRumble}, // Smart Joypad 3 adapter
                         {PAD_DINPUT, 0x0c12, 0x0c30, horiDivaps4_processReport,         NULL},               // Brook universal fighting board (ds4 mode, same as hori diva X ds4)
                         {PAD_DINPUT, 0x0e8f, 0x0003, p3converter_processReport,         NULL},               // PIII Converter Model: 538
+						{PAD_DINPUT, 0x0e8f, 0x1006, pcl_psx_cv02_processReport,        NULL},               // PCL PSX-CV02
                         {PAD_DINPUT, 0x0f0d, 0x0022, horiDiva_processReport,            NULL},               // Brook universal fighting board (ds3 mode, same as hori diva X ds3)
                         {PAD_DINPUT, 0x0f0d, 0x0049, horiDiva_processReport,            NULL},               // Hori ps3 mini diva
                         {PAD_DINPUT, 0x0f0d, 0x0092, horiDiva_processReport,            NULL},               // Raspberry Pi Pico GP2040CE

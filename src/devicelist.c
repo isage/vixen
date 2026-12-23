@@ -17,6 +17,7 @@
 #include "controllers/dinput/neogeox.h"
 #include "controllers/dinput/8bitdoadapter.h"
 #include "controllers/dinput/pcl_psx_cv02.h"
+#include "controllers/dinput/supersmartjoy.h"
 
 gamepad_t _devices[] = {{PAD_XBOX360, 0x0079, 0x18d4, NULL, NULL},  // GPD Win 2 X-Box Controller
                         {PAD_XBOX360, 0x03eb, 0xff01, NULL, NULL},  // Wooting One (Legacy)
@@ -295,6 +296,7 @@ gamepad_t _devices[] = {{PAD_XBOX360, 0x0079, 0x18d4, NULL, NULL},  // GPD Win 2
                         {PAD_DINPUT, 0x046d, 0xc218, logitech_processReport,            logitech_setRumble}, // Logitech F510 Gamepad [DirectInput Mode] / Rumblepad 2
                         {PAD_DINPUT, 0x046d, 0xc294, logitech_wheel_processReport,      NULL},               // Logitech Formula Force EX wheel
                         {PAD_DINPUT, 0x054c, 0x0cda, psclassic_processReport,           NULL},               // Playstation Classic
+                        {PAD_DINPUT, 0x6666, 0x0667, supersmartjoy_processReport,       NULL},               // Super Smartjoy 2 (SNES to USB)
 
 
                         {PAD_GC, 0x057e, 0x0337, NULL, NULL},     // WiiU gamecube adapter (wiiu/switch mode or original)
